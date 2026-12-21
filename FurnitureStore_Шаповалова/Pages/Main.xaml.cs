@@ -12,6 +12,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using FurnitureStore_Шаповалова.Classes;
 
 namespace FurnitureStore_Шаповалова.Pages
 {
@@ -20,9 +21,20 @@ namespace FurnitureStore_Шаповалова.Pages
     /// </summary>
     public partial class Main : Page
     {
+        public List<Item> items = new List<Item>();
         public Main()
         {
             InitializeComponent();
+            items.Add(new Item("Шкаф", 20000, "safdfdffd.jpg"));
+            LoadItems();
+        }
+        public void LoadItems()
+        {
+            parent.Children.Clear();
+            foreach (Item item in items)
+            {
+                parent.Children.Add(new Elements.Item(item));
+            }
         }
     }
 }
