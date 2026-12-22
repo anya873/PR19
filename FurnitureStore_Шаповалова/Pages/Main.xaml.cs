@@ -1,33 +1,28 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Collections.Generic;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 using FurnitureStore_Шаповалова.Classes;
 
 namespace FurnitureStore_Шаповалова.Pages
 {
-    /// <summary>
-    /// Логика взаимодействия для Main.xaml
-    /// </summary>
     public partial class Main : Page
     {
         public List<Item> items = new List<Item>();
+
         public Main()
         {
             InitializeComponent();
-            items.Add(new Item("Шкаф", 20000, "safdfdffd.jpg"));
+
+            items.Add(new Item("Кровать", 15000, "bed.jpg"));
+            items.Add(new Item("Стул", 3500, "chair.jpg"));
+            items.Add(new Item("Диван", 28000, "divan.jpg"));
+            items.Add(new Item("Комод", 12000, "komod.jpg"));
+            items.Add(new Item("Стол", 8000, "stol.jpg"));
+
             LoadItems();
+            UpdateCartButton();
         }
+
         public void LoadItems()
         {
             parent.Children.Clear();
@@ -35,6 +30,19 @@ namespace FurnitureStore_Шаповалова.Pages
             {
                 parent.Children.Add(new Elements.Item(item));
             }
+        }
+
+        public void UpdateCartButton()
+        {
+            btnCart.Content = $"Корзина ({Korzina.TotalCount})";
+        }
+
+        private void btnCart_Click(object sender, RoutedEventArgs e)
+        {
+            MessageBox.Show(
+                $"Товаров: {Korzina.TotalCount} шт.\n" +
+                $"Общая стоимость: {Korzina.TotalSum} р.",
+                "Корзина");
         }
     }
 }

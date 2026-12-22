@@ -11,10 +11,10 @@
             <Image x:Name="image" Margin="-10,-10,-10,120" Stretch="UniformToFill" Source="/Image/background.jpg"/>
             <Label x:Name="price" Content="3000 р." Margin="10,180,10,94" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" FontWeight="Bold" Foreground="Black"/>
             <Label x:Name="name" Content="Наименование" Margin="10,208,10,66" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" FontWeight="Bold" Foreground="Black"/>
-            <Button Content="-" HorizontalAlignment="Left" VerticalAlignment="Bottom" Width="30" Height="25" Margin="10,0,0,38"/>
-            <TextBox Text="0" Height="25" Margin="45,0,45,38" VerticalAlignment="Bottom" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"/>
-            <Button Content="+" HorizontalAlignment="Right" VerticalAlignment="Bottom" Width="30" Height="25" Margin="0,0,10,38"/>
-            <Button VerticalAlignment="Bottom" Content="В КОРЗИНУ" Margin="10,0,10,10" Height="25"/>
+            <Button x:Name="btnMinus" Content="-" HorizontalAlignment="Left" VerticalAlignment="Bottom" Width="30" Height="25" Margin="10,0,0,38" Click="btnMinus_Click"/>
+            <TextBox x:Name="tbCount" Text="0" Height="25" Margin="45,0,45,38" VerticalAlignment="Bottom" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"/>
+            <Button x:Name="btnPlus" Content="+" HorizontalAlignment="Right" VerticalAlignment="Bottom" Width="30" Height="25" Margin="0,0,10,38" Click="btnPlus_Click"/>
+            <Button x:Name="btnAdd" VerticalAlignment="Bottom" Content="В КОРЗИНУ" Margin="10,0,10,10" Height="25" Click="btnAdd_Click"/>
 
 
         </Grid>
